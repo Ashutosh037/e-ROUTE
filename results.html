@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare routes — e-ROUTE</title>
+  <meta name="description" content="Compare cab, bus and train prices, durations and departures for your route." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>
+        e-ROUTE
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">New search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="results-main">
+    <div class="wrap">
+
+      <div class="route-summary" id="route-summary">
+        <div class="route-summary-points">
+          <span class="node node-start"></span>
+          <span class="route-summary-text" id="pickup-text">Pickup</span>
+          <span class="route-summary-arrow">&rarr;</span>
+          <span class="node node-end"></span>
+          <span class="route-summary-text" id="destination-text">Destination</span>
+        </div>
+        <a href="index.html" class="edit-link">Edit route</a>
+      </div>
+
+      <div id="map" class="map-box"></div>
+
+      <div class="distance-time-bar" id="distance-time-bar">
+        <div class="dt-item">
+          <span class="dt-label">Distance</span>
+          <span class="dt-value" id="distance-value">—</span>
+        </div>
+        <div class="dt-divider"></div>
+        <div class="dt-item">
+          <span class="dt-label">Time by road</span>
+          <span class="dt-value" id="duration-value">—</span>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="filter-group" role="group" aria-label="Filter by transport type">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="cab">Cabs</button>
+          <button class="filter-btn" data-filter="bus">Buses</button>
+          <button class="filter-btn" data-filter="train">Trains</button>
+        </div>
+
+        <div class="sort-group">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select">
+            <option value="price">Price: low to high</option>
+            <option value="duration">Duration: shortest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="results-container">
+        </div>
+
+      <p class="no-results" id="no-results" hidden>No options match this filter for this route.</p>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 e-ROUTE. Built for travellers who like options.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="hp-bus-routes.js"></script>
+  <script src="results.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact RouteCompare</title>
+  <meta name="description" content="Get in touch with Ashutosh, the person behind RouteCompare — questions, route corrections, or feedback welcome." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>
+        e-ROUTE
+      </a>
+      <nav class="main-nav">
+        <a href="index.html">New search</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="static-page">
+    <div class="wrap">
+      <h1>Get in touch</h1>
+      <p class="page-intro">Questions, a route correction, or something not working right? I'd genuinely like to hear it.</p>
+
+      <div class="content-block" style="margin-bottom: 28px;">
+        <p style="font-size: 15.5px;">
+          Fastest way to reach me directly: <a href="mailto:college912565@gmail.com" style="color: var(--teal-dark); font-weight: 600;">college912565@gmail.com</a>.
+          Or use the form below — it comes straight to me.
+        </p>
+      </div>
+
+      <form class="search-card contact-form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="contact" />
+        <p style="display: none;">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+        <div class="fields">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Full name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="How can I help?" required></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Send message</button>
+        <p class="form-note" id="form-note"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 e-ROUTE. Built by <a href="about.html" style="color: var(--muted); text-decoration: underline;">Ashutosh Singh</a>, a student at NIT Hamirpur who got tired of checking five sites for one trip.</p>
+    </div>
+  </footer>
+
+  <script>
+    
+    const contactForm = document.getElementById('contact-form');
+    const formNote = document.getElementById('form-note');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const formData = new FormData(contactForm);
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData).toString(),
+      })
+        .then(() => {
+          formNote.textContent = 'Thanks — got your message. I\'ll get back to you soon.';
+          contactForm.reset();
+        })
+        .catch(() => {
+          formNote.textContent =
+            'Something went wrong sending this — please email me directly at college912565@gmail.com instead.';
+        });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-ROUTE — Compare cabs, buses and trains</title>
+  <meta name="description" content="Find and compare cab, bus and train prices for any route, then book instantly with RouteCompare." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-dot"></span>
+        e-ROUTE
+      </a>
+      <nav class="main-nav">
+        <a href="#how-it-works">How it works</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <svg class="hero-map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <line x1="0" y1="140" x2="1200" y2="200" class="line line-teal" />
+        <line x1="0" y1="360" x2="1200" y2="420" class="line line-amber" />
+        <line x1="0" y1="520" x2="1200" y2="480" class="line line-coral" />
+        <line x1="220" y1="0" x2="260" y2="640" class="line line-thin" />
+        <line x1="820" y1="0" x2="780" y2="640" class="line line-thin" />
+      </svg>
+
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Cabs · Buses · Trains — one search</p>
+        <h1>Every way to get there,<br>on one route line.</h1>
+        <p class="hero-sub">Enter where you're starting and where you're headed. We'll line up every ride, fare and departure so you can pick the one that fits.</p>
+
+        <form class="search-card" id="search-form" novalidate>
+          <div class="route-track" aria-hidden="true">
+            <span class="node node-start"></span>
+            <span class="route-line"></span>
+            <span class="node node-end"></span>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label for="pickup">Pickup location</label>
+              <input type="text" id="pickup" name="pickup" placeholder="Where from?" autocomplete="off" required />
+              <div class="autocomplete-list" id="pickup-list"></div>
+              <p class="field-error" id="pickup-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="destination">Destination</label>
+              <input type="text" id="destination" name="destination" placeholder="Where to?" autocomplete="off" required />
+              <div class="autocomplete-list" id="destination-list"></div>
+              <p class="field-error" id="destination-error" role="alert"></p>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            Compare prices
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <div class="steps">
+          <div class="step">
+            <span class="step-mark line-teal-bg">01</span>
+            <h3>Set your route</h3>
+            <p>Tell us your pickup and destination. Any city, station or landmark.</p>
+          </div>
+          <div class="step">
+            <span class="step-mark line-amber-bg">02</span>
+            <h3>Compare every option</h3>
+            <p>See cabs, buses and trains side by side — price, duration and departure time.</p>
+          </div>
+          <div class="step">
+            <span class="step-mark line-coral-bg">03</span>
+            <h3>Book the one you want</h3>
+            <p>Head straight to the operator and lock in your seat or ride.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 e-ROUTE. Built for travellers who like options.</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
